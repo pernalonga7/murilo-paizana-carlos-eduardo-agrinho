@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AgroForte Sustentável</title>
+    <style>
+        /* RESET E VARIÁVEIS DE ESTILO */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        :root {
+            --primary: #2d6a4f;      /* Verde escuro (Produção/Natureza) */
+            --secondary: #52b788;    /* Verde claro (Tecnologia/Futuro) */
+            --accent: #ffb703;       /* Amarelo/Laranja (Força do Sol/Colheita) */
+            --dark: #1b4332;         /* Fundo escuro elegante */
+            --light: #f8f9fa;        /* Fundo claro para leitura */
+            --gray: #e9ecef;
+            --text-dark: #212529;
+            --text-light: #ffffff;
+        }
+
+        body {
+            background-color: var(--light);
+            color: var(--text-dark);
+            line-height: 1.6;
+        }
+
+        /* NAVBAR - ESTILO TECH COD */
+        header {
+            background-color: var(--dark);
+            padding: 1rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 3px solid var(--secondary);
+        }
+
+        .logo {
+            color: var(--text-light);
+            font-size: 1.5rem;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo span {
+            color: var(--secondary);
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 20px;
+        }
+
+        nav a {
+            color: var(--text-light);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        nav a:hover {
+            color: var(--secondary);
+        }
+
+        .btn-header {
+            background-color: var(--secondary);
+            color: var(--dark);
+            padding: 0.5rem 1rem;
+            border-radius: 5px;
+            font-weight: bold;
+            text-decoration: none;
+            transition: background 0.3s;
+        }
+
+        .btn-header:hover {
+            background-color: var(--accent);
+            color: var(--dark);
+        }
+
+        /* HERO SECTION */
+        .hero {
+            background: linear-gradient(135deg, rgba(27, 67, 50, 0.95), rgba(45, 106, 79, 0.8)), 
+                        url('https://images.unsplash.com/photo-1592417817098-8f3d6eb18865?auto=format&fit=crop&q=80&w=1200') center/cover;
+            padding: 8rem 5% 6rem 5%;
+            color: var(--text-light);
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            font-weight: 800;
+        }
+
+        .hero h1 span {
+            color: var(--secondary);
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin: 0 auto 2rem auto;
+            color: #d8f3dc;
+        }
+
+        .hero-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+        }
+
+        .btn-primary {
+            background-color: var(--accent);
+            color: var(--dark);
+            padding: 0.8rem 1.8rem;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: bold;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            transition: transform 0.2s;
+        }
+
+        .btn-secondary {
+            background-color: transparent;
+            color: var(--text-light);
+            border: 2px solid var(--text-light);
+            padding: 0.8rem 1.8rem;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: all 0.3s;
+        }
+
+        .btn-primary:hover, .btn-secondary:hover {
+            transform: translateY(-3px);
+        }
+
+        .btn-secondary:hover {
+            background-color: var(--text-light);
+            color: var(--dark);
+        }
+
+        /* SEÇÃO PILARES (CARDS) */
+        .pilares {
+            padding: 5rem 5%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2rem;
+            margin-bottom: 3rem;
+            color: var(--dark);
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 60px;
+            height: 4px;
+            background-color: var(--secondary);
+            margin: 10px auto 0 auto;
+            border-radius: 2px;
+        }
+
+        .grid-pilares {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .card {
+            background-color: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            border-top: 5px solid var(--primary);
+            transition: transform 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+        }
+
+        .card-img {
+            height: 200px;
+            width: 100%;
+            object-fit: cover;
+        }
+
+        .card-content {
+            padding: 1.5rem;
+        }
+
+        .card-content h3 {
+            color: var(--dark);
+            margin-bottom: 0.5rem;
+        }
+
+        /* CONTEÚDO EDUCATIVO / AJUDA AO PÚBLICO */
+        .ajuda-section {
+            background-color: var(--gray);
+            padding: 5rem 5%;
+        }
+
+        .ajuda-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            gap: 50px;
+            flex-wrap: wrap;
+        }
+
+        .ajuda-text {
+            flex: 1;
+            min-width: 300px;
+        }
+
+        .ajuda-text h2 {
+            font-size: 2.2rem;
+            color: var(--dark);
+            margin-bottom: 1.5rem;
+        }
+
+        .ajuda-text p {
+            margin-bottom: 1rem;
+            color: #4a4a4a;
+        }
+
+        .ajuda-img {
+            flex: 1;
+            min-width: 300px;
+            border-radius: 12px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+            max-height: 400px;
+            object-fit: cover;
+        }
+
+        /* METRICAS DE IMPACTO */
+        .metrics {
+            background-color: var(--dark);
+            color: var(--text-light);
+            padding: 4rem 5%;
+            text-align: center;
+        }
+
+        .metrics-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 30px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .metric-item h2 {
+            font-size: 3rem;
+            color: var(--accent);
+        }
+
+        /* FOOTER */
+        footer {
+            background-color: #112a20;
+            color: #a3b19b;
+            padding: 3rem 5% 1rem 5%;
+            font-size: 0.9rem;
+        }
+
+        .footer-content {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 30px;
+            max-width: 1200px;
+            margin: 0 auto;
+            border-bottom: 1px solid #2d6a4f;
+            padding-bottom: 2rem;
+        }
+
+        .footer-brand h3 {
+            color: white;
+            margin-bottom: 1rem;
+        }
+
+        .footer-links ul {
+            list-style: none;
+        }
+
+        .footer-links a {
+            color: #a3b19b;
+            text-decoration: none;
+            display: block;
+            margin-bottom: 0.5rem;
+        }
+
+        .footer-links a:hover {
+            color: white;
+        }
+
+        .copy {
+            text-align: center;
+            margin-top: 1.5rem;
+            font-size: 0.8rem;
+        }
+
+        /* RESPONSIVIDADE */
+        @media (max-width: 768px) {
+            header {
+                flex-direction: column;
+                gap: 15px;
+            }
+            nav ul {
+                gap: 15px;
+            }
+            .hero h1 {
+                font-size: 2rem;
+            }
+            .hero-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+            .btn-primary, .btn-secondary {
+                width: 100%;
+                max-width: 300px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo">
+            🚜 Agro<span>Forte</span>
+        </div>
+        <nav>
+            <ul>
+                <li><a href="#inicio">Início</a></li>
+                <li><a href="#pilares">Pilares</a></li>
+                <li><a href="#sustentabilidade">Sustentabilidade</a></li>
+                <li><a href="#contato">Contato</a></li>
+            </ul>
+        </nav>
+        <a href="#ajuda" class="btn-header">Guia do Produtor</a>
+    </header>
+
+    <section class="hero" id="inicio">
+        <h1>O Agro é Forte. O Futuro é <span>Sustentável</span>.</h1>
+        <p>Unindo alta produtividade no campo com o respeito e preservação do meio ambiente. Descubra as tecnologias que estão moldando o equilíbrio ecológico na agricultura moderna.</p>
+        <div class="hero-buttons">
+            <a href="#ajuda" class="btn-primary">Como Tornar Meu Agro Sustentável</a>
+            <a href="#pilares" class="btn-secondary">Ver Tecnologias</a>
+        </div>
+    </section>
+
+    <section class="pilares" id="pilares">
+        <h2 class="section-title">Pilares do Agro do Futuro</h2>
+        <div class="grid-pilares">
+            
+            <div class="card">
+                <img src="https://images.unsplash.com/photo-1625246333195-78d9c38ad451?auto=format&fit=crop&q=80&w=500" alt="Agricultura de Precisão" class="card-img">
+                <div class="card-content">
+                    <h3>Tecnologia de Precisão</h3>
+                    <p>Uso de drones, sensores e IA para otimizar o uso de água, fertilizantes e defensivos, reduzindo o impacto ambiental e os custos.</p>
+                </div>
+            </div>
+
+            <div class="card">
+                <img src="https://images.unsplash.com/photo-1500937386664-56d1dfef3854?auto=format&fit=crop&q=80&w=500" alt="Manejo de Solo" class="card-img">
+                <div class="card-content">
+                    <h3>Manejo Conservacionista</h3>
+                    <p>Técnicas como o plantio direto, rotação de culturas e integração lavoura-pecuária-floresta (ILPF) que regeneram a saúde do solo.</p>
+                </div>
+            </div>
+
+            <div class="card">
+                <img src="https://images.unsplash.com/photo-1466692476868-aef1dfb1e735?auto=format&fit=crop&q=80&w=500" alt="Energia Limpa no Campo" class="card-img">
+                <div class="card-content">
+                    <h3>Energias Renováveis</h3>
+                    <p>Implementação de matrizes solares, eólicas e produção de biogás a partir de resíduos orgânicos para mover as fazendas do futuro.</p>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <section class="ajuda-section" id="ajuda">
+        <div class="ajuda-container">
+            <div class="ajuda-text">
+                <h2>Como falar e aplicar o Agro mais Sustentável?</h2>
+                <p>O grande desafio da nossa geração é alimentar uma população crescente sem esgotar nossos recursos naturais. O equilíbrio não é um obstáculo, é a <strong>solução</strong>.</p>
+                <p>Nossos guias ajudam pequenos, médios e grandes produtores a entenderem legislações ambientais, créditos de carbono e a transição para práticas agroecológicas lucrativas.</p>
+                <br>
+                <a href="#" class="btn-primary" style="display:inline-block;">Baixar Cartilha Gratuita (PDF)</a>
+            </div>
+            <img src="https://images.unsplash.com/photo-1593113598332-cd288d649433?auto=format&fit=crop&q=80&w=600" alt="Mãos segurando terra com broto" class="ajuda-img">
+        </div>
+    </section>
+
+    <section class="metrics" id="sustentabilidade">
+        <div class="metrics-grid">
+            <div class="metric-item">
+                <h2>+30%</h2>
+                <p>De economia de água com irrigação inteligente.</p>
+            </div>
+            <div class="metric-item">
+                <h2>Zero</h2>
+                <p>Desmatamento. Produção em áreas já consolidadas.</p>
+            </div>
+            <div class="metric-item">
+                <h2>Carbono</h2>
+                <p>Neutro através de práticas de manejo corretas.</p>
+            </div>
+        </div>
+    </section>
+
+    <footer id="contato">
+        <div class="footer-content">
+            <div class="footer-brand">
+                <h3>AgroForte Sustentável</h3>
+                <p>Unindo força produtiva e consciência ecológica.</p>
+            </div>
+            <div class="footer-links">
+                <h4>Navegação</h4>
+                <ul>
+                    <li><a href="#inicio">Início</a></li>
+                    <li><a href="#pilares">Pilares</a></li>
+                    <li><a href="#ajuda">Guia Prático</a></li>
+                </ul>
+            </div>
+            <div class="footer-links">
+                <h4>Contato</h4>
+                <p>📧 contato@agrofortesustentavel.com</p>
+                <p>📞 (11) 99999-9999</p>
+            </div>
+        </div>
+        <div class="copy">
+            &copy; 2026 AgroForte Sustentável. Desenvolvido com foco no futuro do nosso planeta.
+        </div>
+    </footer>
+
+</body>
+</html>
